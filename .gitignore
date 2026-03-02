@@ -1,0 +1,46 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.bak
+*.old
+*.orig
+*.rej
+
+# Compiled Lua files
+*.luac
+
+# WoW addon specific
+*.log
+*.tmp
+*.temp
+
+# Dependency directories
+node_modules/
+bower_components/
+
+# Build outputs
+*.zip
+*.rar
+*.7z
+
+# Local configuration
+local.lua
+config.lua
+
+# WTF folder (WoW settings) - usually not in addon folder
+WTF/
