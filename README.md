@@ -1,46 +1,31 @@
 # Haqi
 
-This is a standalone addon that reskins the native WoW 12.0 damage meter UI.
+Haqi is now a small standalone skin for Blizzard's native 12.0 damage meter.
 
-Design goals:
+It intentionally drops the old registry/options/overlay system. The addon now
+loads only:
 
-- Keep Blizzard's native data collection, performance, and accuracy.
-- Use hooks only. Do not modify Blizzard source files.
-- Upgrade the panel into a cleaner HUD-style component with stronger visual hierarchy.
+- `Haqi.lua`
+- `Haqi_DamageMeter.lua`
 
-Current version includes:
+The skin is a clean-room, standalone implementation based on the behavior of
+ElvUI's `Game/Mainline/Skins/DamageMeter.lua`. It does not embed ElvUI or depend
+on the ElvUI framework.
 
-- A built-in `Codex HUD` profile (the current custom skin).
-- A built-in `Blizzard Default` profile (native Blizzard visuals).
-- A settings page in the ESC -> AddOns panel for live profile switching.
-- A small registration API so other addons can contribute additional skin profiles.
-
-Installation:
-
-1. Copy the `Haqi` folder into `World of Warcraft\\_retail_\\Interface\\AddOns`.
-2. Enable the addon in game.
-3. Open the native damage meter to see the new skin.
-
-External skin addons can register their own profile after this addon loads:
+Commands:
 
 ```lua
-HaqiAPI.RegisterSkin("my-addon:clean", {
-	name = "My Clean Skin",
-	description = "An extra profile supplied by another addon.",
-	order = 50,
-	applyButton = function(button)
-		-- Optional: style dropdowns / scrollbars.
-	end,
-	applyEntry = function(frame)
-		-- Optional: style meter rows.
-	end,
-	applySourceWindow = function(sourceWindow)
-		-- Optional: style the source detail panel.
-	end,
-	applySessionWindow = function(sessionWindow)
-		-- Optional: style the main meter window.
-	end,
-})
+/haqi
+/haqi refresh
 ```
 
-All profile changes are applied immediately to any open Blizzard damage meter windows.
+Both commands reapply the damage meter skin to open native damage meter windows.
+
+## Notes
+
+The native damage meter uses secret combat data. This addon avoids replacing
+Blizzard data logic and only adjusts visible textures after Blizzard creates or
+updates the frames.
+
+ElvUI's license is restrictive. Do not redistribute this addon as copied ElvUI
+code. See `NOTICE-ElvUI.md` for the reference source and license note.

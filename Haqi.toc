@@ -1,14 +1,9 @@
 ## Interface: 120000
 ## Title: Haqi
-## Notes: Haqi reskins the native 12.0 damage meter without replacing its logic.
+## Notes: Standalone ElvUI-inspired skin for Blizzard's native damage meter.
 ## Author: Codex
-## Version: 2.0.0
+## Version: 3.0.0
 ## OptionalDeps: Blizzard_DamageMeter
-## SavedVariables: HaqiDB
 
 Haqi.lua
-Haqi_Core.lua
-Haqi_Registry.lua
-Haqi_Builtins.lua
-Haqi_Options.lua
-Haqi_Init.lua
+Haqi_DamageMeter.lua
