@@ -1,9 +1,9 @@
 ## Interface: 120000
-## Title: Haqi
+## Title: BlizzDamageMeterSkin
 ## Notes: Standalone ElvUI-inspired skin for Blizzard's native damage meter.
 ## Author: Codex
 ## Version: 3.0.0
 ## OptionalDeps: Blizzard_DamageMeter
 
-Haqi.lua
-Haqi_DamageMeter.lua
+BlizzDamageMeterSkin.lua
+BlizzDamageMeterSkin_DamageMeter.lua

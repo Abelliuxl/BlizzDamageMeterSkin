@@ -126,7 +126,7 @@ local function ButtonOnLeave(button)
 end
 
 local function SkinResizeButton(button)
-	if not button or button.__HaqiSkinned then
+	if not button or button.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -152,11 +152,11 @@ local function SkinResizeButton(button)
 
 	button:HookScript("OnEnter", ButtonOnEnter)
 	button:HookScript("OnLeave", ButtonOnLeave)
-	button.__HaqiSkinned = true
+	button.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function SkinBackgroundTexture(background, left, top, right, bottom)
-	if not background or background.__HaqiSkinned then
+	if not background or background.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -164,11 +164,11 @@ local function SkinBackgroundTexture(background, left, top, right, bottom)
 	background:ClearAllPoints()
 	background:SetPoint("TOPLEFT", left or 0, top or 0)
 	background:SetPoint("BOTTOMRIGHT", right or 0, bottom or 0)
-	background.__HaqiSkinned = true
+	background.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function SkinHeader(window, header)
-	if not window or not header or header.__HaqiSkinned then
+	if not window or not header or header.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -176,7 +176,7 @@ local function SkinHeader(window, header)
 	header:ClearAllPoints()
 	header:SetPoint("TOPLEFT", window, "TOPLEFT", 16, -2)
 	header:SetPoint("BOTTOMRIGHT", window, "TOPRIGHT", -22, -32)
-	header.__HaqiSkinned = true
+	header.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function SkinStatusBar(entry)
@@ -229,7 +229,7 @@ local function SkinScrollBoxHost(host)
 	end
 
 	local scrollBox = host.GetScrollBox and host:GetScrollBox()
-	if scrollBox and not scrollBox.__HaqiSkinned then
+	if scrollBox and not scrollBox.__BlizzDamageMeterSkinSkinned then
 		if hooksecurefunc then
 			hooksecurefunc(scrollBox, "Update", ScrollBoxUpdate)
 			hooksecurefunc(scrollBox, "SetPoint", ScrollBoxSetPoint)
@@ -237,7 +237,7 @@ local function SkinScrollBoxHost(host)
 		ScrollBoxUpdate(scrollBox)
 		ScrollBoxSetPoint(scrollBox, "TOPLEFT")
 		ScrollBoxSetPoint(scrollBox, "BOTTOMRIGHT")
-		scrollBox.__HaqiSkinned = true
+		scrollBox.__BlizzDamageMeterSkinSkinned = true
 	end
 end
 
@@ -250,7 +250,7 @@ local function DropdownSetWidth(dropdown, width, overrideFlag)
 end
 
 local function SkinDropdown(dropdown, kind)
-	if not dropdown or dropdown.__HaqiSkinned then
+	if not dropdown or dropdown.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -288,7 +288,7 @@ local function SkinDropdown(dropdown, kind)
 		end
 	end
 
-	dropdown.__HaqiSkinned = true
+	dropdown.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function UpdateMinimizeButton(window)
@@ -313,7 +313,7 @@ local function UpdateMinimizeButton(window)
 end
 
 local function SkinMinimizeButton(window, button)
-	if not window or not button or button.__HaqiSkinned then
+	if not window or not button or button.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -328,11 +328,11 @@ local function SkinMinimizeButton(window, button)
 		hooksecurefunc(window, "SetMinimized", UpdateMinimizeButton)
 	end
 
-	button.__HaqiSkinned = true
+	button.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function SkinMinimizeContainer(window, container)
-	if not container or container.__HaqiSkinned then
+	if not container or container.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -345,7 +345,7 @@ local function SkinMinimizeContainer(window, container)
 		SetSinglePoint(resizeButton, "BOTTOMRIGHT", container.Background, "BOTTOMRIGHT", -12, 2)
 	end
 
-	container.__HaqiSkinned = true
+	container.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function SkinLocalPlayerEntry(window)
@@ -361,7 +361,7 @@ local function SkinLocalPlayerEntry(window)
 end
 
 local function SkinSessionWindow(window)
-	if not window or window.__HaqiSkinned then
+	if not window or window.__BlizzDamageMeterSkinSkinned then
 		return
 	end
 
@@ -383,7 +383,7 @@ local function SkinSessionWindow(window)
 		hooksecurefunc(window, "ShowLocalPlayerEntry", SkinLocalPlayerEntry)
 	end
 
-	window.__HaqiSkinned = true
+	window.__BlizzDamageMeterSkinSkinned = true
 end
 
 local function SkinAllWindows()
@@ -429,8 +429,9 @@ local function InstallDamageMeterSkin()
 	SkinAllWindows()
 end
 
-SLASH_HAQI1 = "/haqi"
-SlashCmdList.HAQI = function(message)
+SLASH_BLIZZDMETERSKIN1 = "/bdms"
+SLASH_BLIZZDMETERSKIN2 = "/blizzdm"
+SlashCmdList.BLIZZDMETERSKIN = function(message)
 	local command = (message or ""):match("^%s*(.-)%s*$"):lower()
 	if command == "refresh" or command == "" then
 		InstallDamageMeterSkin()

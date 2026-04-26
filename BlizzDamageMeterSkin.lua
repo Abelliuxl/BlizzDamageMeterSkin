@@ -1,7 +1,7 @@
 local addonName, ns = ...
 
 ns.addonName = addonName
-ns.addonTitle = "Haqi"
+ns.addonTitle = "BlizzDamageMeterSkin"
 
 ns.media = {
 	blank = "Interface\\Buttons\\WHITE8X8",
@@ -19,7 +19,7 @@ ns.colors = {
 
 local function Print(message)
 	if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
-		DEFAULT_CHAT_FRAME:AddMessage("|cffffd100Haqi:|r " .. tostring(message))
+		DEFAULT_CHAT_FRAME:AddMessage("|cffffd100BlizzDamageMeterSkin:|r " .. tostring(message))
 	end
 end
 
